@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - License changed from Apache-2.0 to MIT.
 
+### Fixed
+
+- `replace_with_desc()` no longer mangles an emoji sequence such as `👍🏽` when
+  its leading emoji (`👍`) also appears in the text. The result used to depend
+  on set iteration order and could be `:thumbs up:🏽`.
+
 ## [2.0.0] - 2026-04-18
 
 ### Added

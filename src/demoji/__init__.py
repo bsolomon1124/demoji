@@ -79,10 +79,9 @@ def replace(string: str, repl: str = "") -> str:
 
 def replace_with_desc(string: str, sep: str = ":") -> str:
     """Replace emojis in ``string`` with their description, surrounded by ``sep``."""
-    found = findall(string)
-    result = string
-    for emoji, desc in found.items():
-        result = result.replace(emoji, sep + desc + sep)
+    # Substitute in a single pass so that an emoji which is a prefix of a longer
+    # sequence (e.g. 👍 and 👍🏽) cannot be replaced inside that sequence.
+    result = _EMOJI_PAT.sub(lambda m: sep + _CODE_TO_DESC[m.group()] + sep, string)
     return _ORPHAN_VS_PAT.sub("", result)
 
 

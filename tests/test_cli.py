@@ -43,8 +43,29 @@ def test_main_reads_from_file(tmp_path, monkeypatch, capsys):
     assert capsys.readouterr().out == "All done! :sparkles: :shortcake: :sparkles:\n"
 
 
+def test_main_file_argument_wins_over_non_tty_stdin(tmp_path, monkeypatch, capsys):
+    # Under cron or CI stdin is not a terminal, even with nothing piped in.
+    f = tmp_path / "sample.txt"
+    f.write_text("from file 🔥\n", encoding="utf-8")
+    _patch_cli(
+        monkeypatch,
+        stdin_data="from stdin ✨\n",
+        isatty=False,
+        argv=["demoji", str(f)],
+    )
+    main()
+    assert capsys.readouterr().out == "from file :fire:\n"
+
+
+def test_main_no_files_and_tty_is_a_usage_error(monkeypatch, capsys):
+    _patch_cli(monkeypatch, stdin_data="", isatty=True, argv=["demoji"])
+    with pytest.raises(SystemExit) as excinfo:
+        main()
+    assert excinfo.value.code == 2
+    assert "required: files" in capsys.readouterr().err
+
+
 def test_main_dash_reads_stdin(monkeypatch, capsys):
-    # isatty True so we fall through to argparse, which then handles "-".
     _patch_cli(
         monkeypatch,
         stdin_data="we didnt start the 🔥\n",

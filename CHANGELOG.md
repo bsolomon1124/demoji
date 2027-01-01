@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `replace_with_desc()` no longer mangles an emoji sequence such as `👍🏽` when
   its leading emoji (`👍`) also appears in the text. The result used to depend
   on set iteration order and could be `:thumbs up:🏽`.
+- The `demoji` CLI no longer ignores its file arguments when stdin is not a
+  terminal (for example under cron or CI). It reads stdin only when no files
+  are given, or for `-`.
 
 ## [2.0.0] - 2026-04-18
 

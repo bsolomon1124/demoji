@@ -18,7 +18,7 @@ pip install demoji
 uv add demoji
 ```
 
-`demoji` supports Python 3.10 – 3.14 and bundles Unicode emoji data (version 16.0) at install time,
+`demoji` supports Python 3.10 – 3.15 and bundles Unicode emoji data (version 16.0) at install time,
 so no network access is required at runtime. See [CHANGELOG.md](CHANGELOG.md) for the full history.
 
 To report a regression, please [open a GitHub issue](https://github.com/bsolomon1124/demoji/issues/new?assignees=&labels=&template=bug_report.md&title=).

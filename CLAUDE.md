@@ -35,7 +35,7 @@ task refresh-codes # re-download bundled emoji data from unicode.org
   `scripts/download_codes.py`).
 - `src/demoji/py.typed` — PEP 561 marker; shipped in wheel.
 - `tests/` — pytest suite.
-- `.github/workflows/` — `ci.yml` (matrix 3.10–3.14) and `publish.yml`
+- `.github/workflows/` — `ci.yml` (matrix 3.10–3.15) and `publish.yml`
   (tag-triggered: PyPI trusted publishing + Sigstore + SBOM + GH release).
 
 ## Code style

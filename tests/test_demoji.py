@@ -170,3 +170,17 @@ def test_replace_with_desc_emoji_that_prefixes_a_longer_sequence():
     expected = " ".join(f":{demoji.findall(e)[e]}:" for e in emojis)
     assert demoji.replace_with_desc(" ".join(emojis)) == expected
     assert expected.count("skin tone") == 15
+
+
+@pytest.mark.parametrize(
+    ("emoji", "desc"),
+    [
+        ("\U0001faea", "distorted face"),  # E17.0
+        ("\U0001f46f\U0001f3fd", "people with bunny ears: medium skin tone"),  # E17.0
+        ("\U0001faeb", "cracking face"),  # E18.0
+        ("\U0001faf9\U0001f3fb", "leftwards thumb sign: light skin tone"),  # E18.0
+    ],
+)
+def test_emoji_added_since_16_is_replaced_whole(emoji, desc):
+    assert demoji.findall(emoji) == {emoji: desc}
+    assert demoji.replace(f"a{emoji}b") == "ab"

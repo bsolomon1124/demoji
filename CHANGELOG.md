@@ -10,10 +10,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Support for Python 3.15.
+- Bundled Unicode emoji data updated to version 18.0 (from 16.0), adding the
+  emoji introduced in 17.0 and 18.0.
 
 ### Changed
 
 - License changed from Apache-2.0 to MIT.
+- Three flag descriptions changed with the Unicode data:
+  `flag: Heard & McDonald Islands` is now
+  `flag: Heard Island & McDonald Islands`, `flag: St. Helena` is now
+  `flag: St. Helena, Ascension & Tristan da Cunha`, and
+  `flag: French Southern Territories` is now
+  `flag: French Southern and Antarctic Lands`.
 - The build backend requirement now allows `uv_build` up to 0.14.
 
 ### Fixed

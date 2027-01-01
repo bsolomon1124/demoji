@@ -78,8 +78,8 @@ def _raw_stream_unicodeorg_emojifile(url: str):
 def replace_lastdownloaded_timestamp() -> None:
     text = MODULEPATH.read_text(encoding="utf-8")
     now = datetime.datetime.fromtimestamp(time.time(), tz=datetime.timezone.utc)
-    ldt_re = re.compile(r"^_LDT = .*?(?:\n\s+.*?)*\)\s*(?:#.*)?$", re.M)
-    replacement = f"_LDT = {now!r}  # noqa: E501"
+    ldt_re = re.compile(r"^_LDT = .*?(?:\n\s+.*?)*\)[ \t]*(?:#.*)?$", re.M)
+    replacement = f"_LDT = {now!r}"
     new_text, n = ldt_re.subn(replacement, text, count=1)
     if n != 1:
         raise RuntimeError("Failed to locate _LDT assignment to update")

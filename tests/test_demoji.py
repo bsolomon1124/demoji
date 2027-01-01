@@ -159,3 +159,14 @@ def test_replace_with_desc(tweet):
         demoji.replace_with_desc(tweet, "|")
         == "#startspreadingthenews yankees win great start by |Santa Claus: medium-dark skin tone| going 5strong innings with 5k’s|fire| |ox|\nsolo homerun |volcano||volcano| with 2 solo homeruns and|ogre| 3run homerun… |clown face| |person rowing boat: medium-light skin tone| |man judge: medium skin tone| with rbi’s … |fire||fire|\n|flag: Mexico| and |flag: Nicaragua| to close the game|fire||fire|!!!….\nWHAT A GAME!!..\n"
     )
+
+
+def test_replace_with_desc_emoji_that_prefixes_a_longer_sequence():
+    # A bare emoji is a prefix of its skin-tone variants. The result must not
+    # depend on the order in which the found emojis are replaced, so use
+    # several bases and tones to make a wrong order all but certain.
+    tones = ("", "🏻", "🏼", "🏽", "🏾", "🏿")
+    emojis = [base + tone for base in ("👍", "👋", "👏") for tone in tones]
+    expected = " ".join(f":{demoji.findall(e)[e]}:" for e in emojis)
+    assert demoji.replace_with_desc(" ".join(emojis)) == expected
+    assert expected.count("skin tone") == 15

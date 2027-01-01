@@ -12,7 +12,7 @@ __all__ = (
     "replace",
     "replace_with_desc",
 )
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 import datetime
 import importlib.resources

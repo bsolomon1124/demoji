@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - License changed from Apache-2.0 to MIT.
+- The build backend requirement now allows `uv_build` up to 0.14.
 
 ### Fixed
 

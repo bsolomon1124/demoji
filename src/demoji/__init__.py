@@ -23,8 +23,8 @@ from typing import TypeAlias
 
 logging.getLogger(__name__).addHandler(logging.NullHandler())
 
-EMOJI_VERSION = "16.0"
-URL = f"https://unicode.org/Public/emoji/{EMOJI_VERSION}/emoji-test.txt"
+EMOJI_VERSION = "18.0"
+URL = f"https://unicode.org/Public/{EMOJI_VERSION}.0/emoji/emoji-test.txt"
 
 # Type alias for the bundled emoji → description mapping. (PEP 695 `type`
 # statement requires Python 3.12+; using TypeAlias keeps 3.10/3.11 support.)
@@ -86,7 +86,7 @@ def replace_with_desc(string: str, sep: str = ":") -> str:
 
 
 # This variable is updated automatically from scripts/download_codes.py
-_LDT = datetime.datetime(2026, 4, 18, 0, 0, 0, 0, tzinfo=datetime.timezone.utc)
+_LDT = datetime.datetime(2027, 1, 1, 16, 49, 42, 567081, tzinfo=datetime.timezone.utc)
 
 
 def last_downloaded_timestamp() -> datetime.datetime:

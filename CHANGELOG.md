@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2027-01-01
+
 ### Added
 
 - Support for Python 3.15.
@@ -31,7 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   on set iteration order and could be `:thumbs up:🏽`.
 - The `demoji` CLI no longer ignores its file arguments when stdin is not a
   terminal (for example under cron or CI). It reads stdin only when no files
-  are given, or for `-`.
+  are given, or for `-`. As a result, `cmd | demoji file.txt` now processes
+  `file.txt` rather than the piped input.
 
 ## [2.0.0] - 2026-04-18
 
@@ -177,7 +180,8 @@ codes from unicode.org at runtime.
 - Unused constant in `__init__.py`.
 
 [colorama]: https://github.com/tartley/colorama
-[Unreleased]: https://github.com/bsolomon1124/demoji/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/bsolomon1124/demoji/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/bsolomon1124/demoji/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/bsolomon1124/demoji/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/bsolomon1124/demoji/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/bsolomon1124/demoji/compare/v0.4.0...v1.0.0

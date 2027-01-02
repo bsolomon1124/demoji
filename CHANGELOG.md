@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- `replace()` now inserts `repl` literally. It used to be parsed as a regex
+  replacement template, so a `repl` such as `r"\g<0>"` re-inserted the matched
+  emoji and `r"\1"` raised `re.error`.
+
 ## [2.1.0] - 2027-01-01
 
 ### Added

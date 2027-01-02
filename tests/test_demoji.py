@@ -150,6 +150,14 @@ def test_issue_32_kiss_person_sequences():
     assert demoji.replace(s).strip() == ""
 
 
+@pytest.mark.parametrize("repl", [r"\g<0>", r"\1", "\\", r"C:\new\temp"])
+def test_replace_treats_repl_as_literal_text(repl):
+    # ``repl`` is plain text, not a regex replacement template: backslash
+    # sequences in it must survive verbatim instead of re-inserting the
+    # matched emoji (r"\g<0>") or raising ``re.error`` (r"\1", "\\").
+    assert demoji.replace("hi 🔥!", repl) == f"hi {repl}!"
+
+
 def test_replace_with_desc(tweet):
     assert (
         demoji.replace_with_desc(tweet, ":")

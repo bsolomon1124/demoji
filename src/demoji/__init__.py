@@ -74,7 +74,10 @@ def findall_list(string: str, desc: bool = True) -> list[str]:
 
 def replace(string: str, repl: str = "") -> str:
     """Replace emojis in ``string`` with ``repl``."""
-    return _ORPHAN_VS_PAT.sub("", _EMOJI_PAT.sub(repl, string))
+    # Pass a function so ``repl`` is inserted literally: as a plain string it
+    # would be parsed as a regex replacement template, so r"\g<0>" would
+    # re-insert the matched emoji and r"\1" would raise ``re.error``.
+    return _ORPHAN_VS_PAT.sub("", _EMOJI_PAT.sub(lambda _: repl, string))
 
 
 def replace_with_desc(string: str, sep: str = ":") -> str:
